@@ -151,7 +151,8 @@ registerAdapter({
   async applyDamage(actors, parts) {
     const { singles, squads } = bucket(actors);
     for (const p of coalesce(parts)) {
-      // There is no "untyped" key in Draw Steel — omit `type` entirely for untyped damage.
+      // Untyped damage omits `type` entirely. Draw Steel 1.2.3 added an `untyped` key to damage.immunities,
+      // which calculateImmunityAndWeakness checks for damage without a type.
       const opts = p.type ? { type: p.type } : {};
       // Sequential awaits are required: SquadModel#takeDamage reads staminaValue fresh each call.
       for (const actor of singles) await actor.system.takeDamage(p.amount, opts);
